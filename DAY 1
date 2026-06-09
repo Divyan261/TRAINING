@@ -1,0 +1,133 @@
+public class Animal {
+    static int count=0;
+    String name;
+    String category; //instance variables
+    String color;
+    String habitat;
+
+    public Animal(){
+        color="Black";
+        count++;
+    }
+
+    public Animal(String habitat){
+        this.habitat=habitat;
+        count++;
+    }
+
+    public Animal(String color,String habitat,String category){
+        this.color=color;
+        this.habitat=habitat;
+        this.category=category;
+        count++;
+    }
+}
+---------------------------------------------------------------------------------------------------------------
+import java.sql.Date;
+
+public class App {
+    public static void main(String[] args) throws Exception {
+    Employee e=new Employee();         
+    e.eid=123;
+    e.ename="Anu";
+    e.salary=12000;
+    e.doj=new Date(126,6,6);
+    System.out.println("Hello, World!");
+    System.out.println("Employee name: "+e.ename);
+    System.out.println("Employee id: "+e.eid);
+    System.out.println("Employee salary: "+e.salary);
+    System.out.println("Employee date of join: "+e.doj);
+
+    Animal a1=new Animal("land");
+    System.out.println("After first constructor creation..constructor count");
+     System.out.println(Animal.count);
+    Animal a2=new Animal();
+     System.out.println(Animal.count);
+    Animal a3=new Animal("white","water","carnivores");
+     System.out.println(Animal.count);
+    a2=a1; //reference variables
+   
+    a1.category="herbivores";
+    System.out.println(a2.color);
+    System.out.println(a1.habitat);
+    System.out.println(a2);
+    System.out.println(a1);
+    System.out.println(a3);
+    System.out.println(a3.color+" "+a3.category+" "+a3.habitat);
+    System.out.println(Animal.count);
+    }
+----------------------------------------------------------------------------------------------------------------------------------------------------
+import java.sql.Date;
+
+public class Employee {
+    int eid;
+    String ename;
+    int salary;
+    Date doj;
+}
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+import java.util.*;
+public class large {
+    public static int l(int n1,int n2,int n3){
+        if((n1>n2) && (n1>n3)){
+            return n1;
+        }
+        else if((n2>n3) && (n2>n3)){
+            return n2;
+        }
+        return n3;
+    }
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        System.out.println("Enter a number:");
+        int n1=sc.nextInt();
+        int n2=sc.nextInt();
+        int n3=sc.nextInt();
+        System.out.println("The largest number is:"+l(n1,n2,n3));
+        int a=11;
+        int b=22;
+        int c=33;
+        int res=(a>b)?((a>c)?a:c):((b>c)?b:c);
+        System.out.println(res);
+
+        int arr[]={2,4,6};
+        int la=arr[0];
+        for(int i=0;i<arr.length;i++){
+            if(arr[i]>la){
+                la=arr[i];
+            }
+        }
+        System.out.println("Array large element:"+la);
+    }
+}
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+import java.util.*;
+public class prime {
+
+    static int getSum(int n)
+    {    
+        int sum = 0;
+        
+        while (n != 0)
+        {
+            sum = sum + n % 10;
+            n = n/10;
+        }
+    
+    return sum;
+    }
+
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter a number:");
+        int n=sc.nextInt();
+
+        System.out.println(getSum(n));
+    
+    }
+}
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+}
